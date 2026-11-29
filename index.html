@@ -25,25 +25,64 @@
     <meta name="twitter:description" content="Where science, art and technology converge for well-being and longevity: BioSynCare, contributions to the open SSTIM vocabulary, music synthesis and Daimist science." />
     <meta name="twitter:image" content="https://aeterni.github.io/assets/imgs/og-aeterni.jpg" />
 
-    <!-- sameAs is Æterni Anima's identifier in the SSTIM knowledge graph. -->
+    <!-- The group, who leads it, and its research outputs with their DOIs, as the landing
+         and About say. Æterni Anima is an informal group: state no legal form here.
+         sameAs is its identifier in the SSTIM knowledge graph. -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://aeterni.github.io/#organization",
-  "name": "Æterni Anima",
-  "alternateName": "Aeterni Anima",
-  "url": "https://aeterni.github.io/",
-  "logo": "https://aeterni.github.io/assets/apple-touch-icon.png",
-  "image": "https://aeterni.github.io/assets/imgs/og-aeterni.jpg",
-  "foundingDate": "2020-12",
-  "description": "An initiative where science, art and technology converge for well-being and longevity. It develops BioSynCare and contributes to SSTIM, the open Sensory Stimulation Vocabulary.",
-  "member": [
-    { "@type": "Person", "name": "Renato Fabbri", "url": "https://ttm.github.io/" },
-    { "@type": "Person", "name": "Riccardo Berti" }
-  ],
-  "brand": { "@type": "Brand", "name": "BioSynCare", "url": "https://biosyncare.com/" },
-  "sameAs": ["https://w3id.org/sstim/organization/aeterni-anima"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aeterni.github.io/#organization",
+      "name": "Æterni Anima",
+      "alternateName": "Aeterni Anima",
+      "url": "https://aeterni.github.io/",
+      "logo": "https://aeterni.github.io/assets/apple-touch-icon.png",
+      "image": "https://aeterni.github.io/assets/imgs/og-aeterni.jpg",
+      "foundingDate": "2020-12",
+      "description": "An informal group, led by Renato Fabbri since 2020, where science, art and technology converge for well-being and longevity. It develops BioSynCare and contributes to SSTIM, the open Sensory Stimulation Vocabulary.",
+      "member": [
+        {
+          "@type": "OrganizationRole",
+          "roleName": "Leader",
+          "startDate": "2020-12",
+          "member": { "@id": "https://aeterni.github.io/#renato-fabbri" }
+        },
+        { "@type": "Person", "name": "Riccardo Berti" }
+      ],
+      "brand": { "@type": "Brand", "name": "BioSynCare", "url": "https://biosyncare.com/" },
+      "sameAs": ["https://w3id.org/sstim/organization/aeterni-anima"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aeterni.github.io/#renato-fabbri",
+      "name": "Renato Fabbri",
+      "url": "https://ttm.github.io/",
+      "affiliation": { "@id": "https://aeterni.github.io/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://doi.org/10.5281/zenodo.22151793",
+      "name": "music",
+      "description": "An open-source Python package for the synthesis of musical elements.",
+      "identifier": "https://doi.org/10.5281/zenodo.22151793",
+      "url": "https://ttm.github.io/music/",
+      "codeRepository": "https://github.com/ttm/music",
+      "programmingLanguage": "Python",
+      "author": { "@id": "https://aeterni.github.io/#renato-fabbri" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://doi.org/10.5281/zenodo.21286974",
+      "name": "SSTIM",
+      "alternateName": "Sensory Stimulation Vocabulary",
+      "description": "The Sensory Stimulation Vocabulary and SSTIM Workbench, its open reference app.",
+      "identifier": "https://doi.org/10.5281/zenodo.21286974",
+      "url": "https://w3c-cg.github.io/sstim/",
+      "contributor": { "@id": "https://aeterni.github.io/#organization" }
+    }
+  ]
 }
     </script>
 
@@ -853,7 +892,7 @@ input:checked + .slideraa:after {
         </div>
         <h1 class="notranslate">Æterni Anima</h1>
         <p class="atag">Where science, art and technology converge for well-being — extending and enriching life.</p>
-        <p class="alead">An initiative, since 2020, promoting extended longevity through non-invasive improvements to health and performance.</p>
+        <p class="alead">An informal group, led by Renato Fabbri since 2020, promoting extended longevity through non-invasive improvements to health and performance.</p>
         <div class="acta">
           <a class="abtn abtn--primary" href="#projects">Explore the projects</a>
           <a class="abtn" href="?about">About us</a>
@@ -886,6 +925,7 @@ input:checked + .slideraa:after {
             <span class="aico"><svg class="aicon" aria-hidden="true" focusable="false"><use href="#i-sstim"/></svg></span>
             <h3 class="notranslate"><a href="https://w3c-cg.github.io/sstim/">SSTIM</a></h3>
             <p>The Sensory Stimulation Vocabulary: an open, evolving reference that connects research, technology and AI through citable identifiers, precise descriptions and transparent evidence. It is developed through the <a href="https://www.w3.org/groups/cg/sstim/">W3C Sensory Stimulation Vocabulary Community Group</a>, and BioSynCare adopts it and contributes to it.</p>
+            <p class="amute">DOI <a href="https://doi.org/10.5281/zenodo.21286974">10.5281/zenodo.21286974</a></p>
             <span class="ahost">w3c-cg.github.io/sstim</span>
           </li>
           <li class="aproj aproj--link">
@@ -905,6 +945,7 @@ input:checked + .slideraa:after {
             <span class="aico"><svg class="aicon" aria-hidden="true" focusable="false"><use href="#i-music"/></svg></span>
             <h3 class="notranslate"><a href="https://pypi.org/project/music/">Music</a></h3>
             <p>A Python library for the synthesis of mathematically precise sounds and musical structures.</p>
+            <p class="amute">DOI <a href="https://doi.org/10.5281/zenodo.22151793">10.5281/zenodo.22151793</a></p>
             <span class="ahost">pypi.org/project/music</span>
           </li>
           <li class="aproj aproj--link">
@@ -946,7 +987,7 @@ input:checked + .slideraa:after {
         <p>Share your experience, create with us, widen the circle or support the work: every contribution counts.</p>
         <div class="acta">
           <a class="abtn abtn--primary ae-involve" href="mailto:aeterni.anima@gmail.com?subject=Getting%20involved">Get involved</a>
-          <a class="abtn" href="?angel">Support the initiative</a>
+          <a class="abtn" href="?angel">Support the group</a>
           <a class="abtn" href="mailto:aeterni.anima@gmail.com">Write to us</a>
         </div>
       </section>
@@ -966,7 +1007,7 @@ input:checked + .slideraa:after {
         </div>
         <h1 class="notranslate">Æterni Anima</h1>
         <p class="atag">Onde ciência, arte e tecnologia convergem para o bem-estar — prolongando e enriquecendo a vida.</p>
-        <p class="alead">Uma iniciativa que, desde 2020, promove a longevidade estendida por meio de melhorias não invasivas na saúde e no desempenho.</p>
+        <p class="alead">Um grupo informal, liderado por Renato Fabbri desde 2020, que promove a longevidade estendida por meio de melhorias não invasivas na saúde e no desempenho.</p>
         <div class="acta">
           <a class="abtn abtn--primary" href="#projetos">Conheça os projetos</a>
           <a class="abtn" href="?about&amp;lang=pt">Sobre nós</a>
@@ -999,6 +1040,7 @@ input:checked + .slideraa:after {
             <span class="aico"><svg class="aicon" aria-hidden="true" focusable="false"><use href="#i-sstim"/></svg></span>
             <h3 class="notranslate"><a href="https://w3c-cg.github.io/sstim/">SSTIM</a></h3>
             <p>O Vocabulário de Estimulação Sensorial (Sensory Stimulation Vocabulary): uma referência aberta e em evolução que conecta pesquisa, tecnologia e IA por meio de identificadores citáveis, descrições precisas e evidências transparentes. É desenvolvido no <a href="https://www.w3.org/groups/cg/sstim/">W3C Sensory Stimulation Vocabulary Community Group</a>, e o BioSynCare o adota e contribui com ele.</p>
+            <p class="amute">DOI <a href="https://doi.org/10.5281/zenodo.21286974">10.5281/zenodo.21286974</a></p>
             <span class="ahost">w3c-cg.github.io/sstim</span>
           </li>
           <li class="aproj aproj--link">
@@ -1018,6 +1060,7 @@ input:checked + .slideraa:after {
             <span class="aico"><svg class="aicon" aria-hidden="true" focusable="false"><use href="#i-music"/></svg></span>
             <h3 class="notranslate"><a href="https://pypi.org/project/music/">Music</a></h3>
             <p>Uma biblioteca Python para a síntese de sons e estruturas musicais matematicamente precisos.</p>
+            <p class="amute">DOI <a href="https://doi.org/10.5281/zenodo.22151793">10.5281/zenodo.22151793</a></p>
             <span class="ahost">pypi.org/project/music</span>
           </li>
           <li class="aproj aproj--link">
@@ -1059,7 +1102,7 @@ input:checked + .slideraa:after {
         <p>Compartilhe sua experiência, crie conosco, amplie o círculo ou apoie o trabalho: toda contribuição conta.</p>
         <div class="acta">
           <a class="abtn abtn--primary ae-involve" href="mailto:aeterni.anima@gmail.com?subject=Quero%20participar">Envolva-se</a>
-          <a class="abtn" href="?angel&amp;lang=pt">Apoie a iniciativa</a>
+          <a class="abtn" href="?angel&amp;lang=pt">Apoie o grupo</a>
           <a class="abtn" href="mailto:aeterni.anima@gmail.com">Escreva para nós</a>
         </div>
       </section>

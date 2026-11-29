@@ -198537,7 +198537,7 @@ const aboutEn = () => `
   ${mark()}
   <h1>About Æterni Anima</h1>
 </header>
-<p class="about-lead"><strong>Æterni Anima</strong> is an initiative established in December 2020 to promote <span class="highlighted">extended longevity</span> through <span class="highlighted">non-invasive</span> improvements to health and performance. We integrate science, art and technology to foster <span class="highlighted">well-being</span> across a range of endeavors.</p>
+<p class="about-lead"><strong>Æterni Anima</strong> is an informal group, established in December 2020 and led by Renato Fabbri, that promotes <span class="highlighted">extended longevity</span> through <span class="highlighted">non-invasive</span> improvements to health and performance. We integrate science, art and technology to foster <span class="highlighted">well-being</span> across a range of endeavors.</p>
 
 <p>Our flagship, <a href="https://biosyncare.com/">BioSynCare</a> (formerly Audiovisual Medicine), advances <span class="highlighted">sensory stimulation</span> for non-invasive neuromodulation of health, well-being and performance, through breathing and sound: an app of carefully composed sessions for focus, relaxation, meditation and sleep preparation.</p>
 
@@ -198547,12 +198547,20 @@ const aboutEn = () => `
 
 <p>Through our <strong>publishing activity</strong>, we curate and disseminate <span class="highlighted">transformative narratives</span>.</p>
 
+<h2 class="asub">Research outputs</h2>
+<ul class="aoutputs">
+  <li><strong>music</strong> — an open-source Python package for the synthesis of musical elements, by Renato Fabbri.<br>
+    DOI <a href="https://doi.org/10.5281/zenodo.22151793">10.5281/zenodo.22151793</a> · <a href="https://ttm.github.io/music/">ttm.github.io/music</a></li>
+  <li><strong>SSTIM</strong> — the Sensory Stimulation Vocabulary and SSTIM Workbench, its open reference app; we contribute to both.<br>
+    DOI <a href="https://doi.org/10.5281/zenodo.21286974">10.5281/zenodo.21286974</a> · <a href="https://w3c-cg.github.io/sstim/">w3c-cg.github.io/sstim</a></li>
+</ul>
+
 <h2 class="asub">Who we are</h2>
 <div class="apeople">
   <div class="aperson">
     <h3>Renato Fabbri</h3>
     <p class="arole">Physicist · Software architect · Composer</p>
-    <p>Renato leads the research and the architecture of the initiative's projects. His path includes an MSc in Applied Physics on the psychophysical description of music in digital audio, a PhD in Computational Physics, open-source work such as the <a href="https://pypi.org/project/music/">Music</a> library, and more than twenty years of practice with brainwave entrainment and resonance breathing.</p>
+    <p>Renato leads the group, its research and the architecture of its projects. His path includes an MSc in Applied Physics on the psychophysical description of music in digital audio, a PhD in Computational Physics, open-source work such as the <a href="https://pypi.org/project/music/">Music</a> library, and more than twenty years of practice with brainwave entrainment and resonance breathing.</p>
     <p><a href="https://ttm.github.io/">ttm.github.io</a></p>
   </div>
   <div class="aperson">
@@ -198563,7 +198571,7 @@ const aboutEn = () => `
 </div>
 
 <h2 class="asub">Earlier communities</h2>
-<p>The initiative has also gathered people in the Facebook groups <a href="https://www.facebook.com/groups/arcturianart">Arcturian Art</a> and <a href="https://www.facebook.com/groups/mentaliz">Mentaliz</a>, and in a WhatsApp group. These communities are no longer active; they remain part of our history.</p>
+<p>Æterni Anima has also gathered people in the Facebook groups <a href="https://www.facebook.com/groups/arcturianart">Arcturian Art</a> and <a href="https://www.facebook.com/groups/mentaliz">Mentaliz</a>, and in a WhatsApp group. These communities are no longer active; they remain part of our history.</p>
 
 <p>We invite you to join us on this journey. Your participation is invaluable, and we look forward to sharing each step with you.</p>
 <div class="about-cta">
@@ -198576,7 +198584,7 @@ const aboutPt = () => `
   ${mark()}
   <h1>Sobre a Æterni Anima</h1>
 </header>
-<p class="about-lead"><strong>Æterni Anima</strong> é uma iniciativa criada em dezembro de 2020 para promover a <span class="highlighted">longevidade estendida</span> por meio de melhorias <span class="highlighted">não invasivas</span> na saúde e no desempenho. Integramos ciência, arte e tecnologia para cultivar o <span class="highlighted">bem-estar</span> em diversas frentes.</p>
+<p class="about-lead"><strong>Æterni Anima</strong> é um grupo informal, criado em dezembro de 2020 e liderado por Renato Fabbri, que promove a <span class="highlighted">longevidade estendida</span> por meio de melhorias <span class="highlighted">não invasivas</span> na saúde e no desempenho. Integramos ciência, arte e tecnologia para cultivar o <span class="highlighted">bem-estar</span> em diversas frentes.</p>
 
 <p>Nosso carro-chefe, o <a href="https://biosyncare.com/">BioSynCare</a> (antes chamado Audiovisual Medicine), desenvolve a <span class="highlighted">estimulação sensorial</span> para a neuromodulação não invasiva da saúde, do bem-estar e do desempenho, por meio da respiração e do som: um aplicativo de sessões cuidadosamente compostas para foco, relaxamento, meditação e preparação para o sono.</p>
 
@@ -198586,12 +198594,20 @@ const aboutPt = () => `
 
 <p>Por meio da nossa <strong>atividade editorial</strong>, selecionamos e divulgamos <span class="highlighted">narrativas transformadoras</span>.</p>
 
+<h2 class="asub">Produção científica</h2>
+<ul class="aoutputs">
+  <li><strong>music</strong> — um pacote Python de código aberto para a síntese de elementos musicais, de Renato Fabbri.<br>
+    DOI <a href="https://doi.org/10.5281/zenodo.22151793">10.5281/zenodo.22151793</a> · <a href="https://ttm.github.io/music/">ttm.github.io/music</a></li>
+  <li><strong>SSTIM</strong> — o Vocabulário de Estimulação Sensorial e o SSTIM Workbench, seu aplicativo de referência aberto; contribuímos com ambos.<br>
+    DOI <a href="https://doi.org/10.5281/zenodo.21286974">10.5281/zenodo.21286974</a> · <a href="https://w3c-cg.github.io/sstim/">w3c-cg.github.io/sstim</a></li>
+</ul>
+
 <h2 class="asub">Quem somos</h2>
 <div class="apeople">
   <div class="aperson">
     <h3>Renato Fabbri</h3>
     <p class="arole">Físico · Arquiteto de software · Compositor</p>
-    <p>Renato conduz a pesquisa e a arquitetura dos projetos da iniciativa. Sua trajetória inclui um mestrado em Física Aplicada sobre a descrição psicofísica da música em áudio digital, um doutorado em Física Computacional, trabalho em software livre como a biblioteca <a href="https://pypi.org/project/music/">Music</a> e mais de vinte anos de prática com sincronização de ondas cerebrais (brainwave entrainment) e respiração de ressonância.</p>
+    <p>Renato lidera o grupo e conduz sua pesquisa e a arquitetura de seus projetos. Sua trajetória inclui um mestrado em Física Aplicada sobre a descrição psicofísica da música em áudio digital, um doutorado em Física Computacional, trabalho em software livre como a biblioteca <a href="https://pypi.org/project/music/">Music</a> e mais de vinte anos de prática com sincronização de ondas cerebrais (brainwave entrainment) e respiração de ressonância.</p>
     <p><a href="https://ttm.github.io/">ttm.github.io</a></p>
   </div>
   <div class="aperson">
@@ -198602,7 +198618,7 @@ const aboutPt = () => `
 </div>
 
 <h2 class="asub">Comunidades anteriores</h2>
-<p>A iniciativa também reuniu pessoas nos grupos do Facebook <a href="https://www.facebook.com/groups/arcturianart">Arcturian Art</a> e <a href="https://www.facebook.com/groups/mentaliz">Mentaliz</a>, e em um grupo de WhatsApp. Essas comunidades não estão mais ativas; permanecem como parte da nossa história.</p>
+<p>A Æterni Anima também reuniu pessoas nos grupos do Facebook <a href="https://www.facebook.com/groups/arcturianart">Arcturian Art</a> e <a href="https://www.facebook.com/groups/mentaliz">Mentaliz</a>, e em um grupo de WhatsApp. Essas comunidades não estão mais ativas; permanecem como parte da nossa história.</p>
 
 <p>Convidamos você a se juntar a nós nesta jornada. Sua participação é inestimável, e esperamos compartilhar cada passo com você.</p>
 <div class="about-cta">
@@ -198618,6 +198634,7 @@ e.about2 = () => {
     font-weight: 600;
   }
   .about-lead { font-size: 1.1rem; }
+  .aoutputs a { white-space: nowrap; } /* a DOI or an address is not split at its hyphen */
   .about-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 1.8em 0 1.2em; }
   .acard .apeople { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0.8em 0 1.6em; }
   @media (max-width: 620px) { .acard .apeople { grid-template-columns: minmax(0, 1fr); } }
@@ -204548,7 +204565,7 @@ e.stdMsg2 = () => {
         <li><strong>Amplie o círculo:</strong> aproxime parceiros, colaboradores e pessoas afins que possam se interessar por este trabalho.</li>
         <li><strong>Reúna pessoas:</strong> leve estas práticas ao seu grupo ou à sua comunidade, e conte para nós como foi.</li>
         <li><strong>Contribua com o conhecimento aberto:</strong> participe do ${sstimGroup} ou ${sstimFix('sugira uma correção ao SSTIM')}.</li>
-        <li><strong>Apoie a iniciativa:</strong> <a href="?angel&amp;lang=pt">contribua financeiramente</a> ou ofereça seu tempo e suas habilidades.</li>
+        <li><strong>Apoie o grupo:</strong> <a href="?angel&amp;lang=pt">contribua financeiramente</a> ou ofereça seu tempo e suas habilidades.</li>
         <li><strong>Mantenha contato:</strong> envie suas ideias e sugestões — elas orientam os próximos passos.</li>
     </ul>
     <p>Até o menor gesto faz diferença. Obrigado.</p>
@@ -204563,7 +204580,7 @@ e.stdMsg2 = () => {
       <li><strong>Widen the circle:</strong> introduce partners, collaborators and kindred spirits who might care about this work.</li>
       <li><strong>Gather people:</strong> bring these practices to your own group or community, and tell us how it goes.</li>
       <li><strong>Shape open knowledge:</strong> join the ${sstimGroup}, or ${sstimFix('suggest a correction to SSTIM')}.</li>
-      <li><strong>Support the initiative:</strong> <a href="?angel">contribute financially</a> or lend your time and skills.</li>
+      <li><strong>Support the group:</strong> <a href="?angel">contribute financially</a> or lend your time and skills.</li>
       <li><strong>Stay in touch:</strong> send us your thoughts and suggestions — they shape where this goes next.</li>
   </ul>
   <p>Even the smallest gesture makes a difference. Thank you.</p>
