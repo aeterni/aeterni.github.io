@@ -7,7 +7,8 @@
     "standard": "*"
   },
   "scripts": {
-    "build": "browserify scripts/main.js > scripts/bundle.js && browserify scripts/light.js > scripts/light.bundle.js && browserify scripts/aa.js > scripts/aa.bundle.js",
+    "build:site": "node tools/build-site.mjs",
+    "build": "npm run build:site && browserify scripts/main.js > scripts/bundle.js && browserify scripts/light.js > scripts/light.bundle.js && browserify scripts/aa.js > scripts/aa.bundle.js",
     "dev": "nodemon app.js --exec 'npm run build && node'",
     "fixme": "standard --fix",
     "lint": "eslint .",

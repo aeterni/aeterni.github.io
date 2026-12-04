@@ -32,7 +32,12 @@ const curated = new Map([
 const aaEditions = new Map([['aa', {}], ['ufrj', { ufrj: true }]])
 const aeterniHost = ['aeterni.github.io', 'localhost', '127.0.0.1'].includes(window.location.hostname)
 
-if (aeterniHost && value === '' && curated.has(key)) {
+if (aeterniHost && !key && document.documentElement.classList.contains('ae-static-home')) {
+  const lang = document.documentElement.lang === 'pt-BR' ? 'pt' : 'en'
+  try { window.localStorage.setItem('aeterni.lang', lang) } catch { /* optional preference */ }
+  wand.modal = require('./modules/ui.js').mkModal()
+  pages.welcome2()
+} else if (aeterniHost && value === '' && curated.has(key)) {
   pages[curated.get(key)]()
   wand.router.mkFooter()
 } else if (aeterniHost && value === '' && aaEditions.has(key)) {

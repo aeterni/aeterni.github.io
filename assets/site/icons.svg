@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-biosyncare" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="6" opacity=".72"/><circle cx="12" cy="12" r="9.6" opacity=".42"/></symbol>
+      <symbol id="i-sstim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.3"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6.5" r="1.8"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18.5" cy="18" r="1.8"/><path d="M6.4 7.2 10.3 10.6M17.6 7.6l-3.9 3M7.4 17.2l3-3.4M17.1 16.7l-3.2-3M6.8 6.1l10.4.3"/></symbol>
+      <symbol id="i-workbench" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2.3" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="2.3" fill="currentColor" stroke="none"/><circle cx="19" cy="16" r="2.3" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-waves" viewBox="0 0 420 220" preserveAspectRatio="none">
+        <path d="M0 110C35 34 70 34 105 110S175 186 210 110 280 34 315 110 385 186 420 110" opacity=".35"/>
+        <path d="M0 110C35 62 70 62 105 110S175 158 210 110 280 62 315 110 385 158 420 110"/>
+        <path d="M0 110C35 80 70 80 105 110S175 140 210 110 280 80 315 110 385 140 420 110" opacity=".7"/>
+        <path d="M0 110C35 95 70 95 105 110S175 125 210 110 280 95 315 110 385 125 420 110" opacity=".45"/>
+      </symbol>
+    </svg>

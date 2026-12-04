@@ -1,0 +1,34 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix demo: <https://aeterni.github.io/services/demo/capabilities.shacl.ttl#> .
+
+demo:CapabilityDataset a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:minCount 1 ;
+        sh:node demo:CapabilityRecord
+    ] .
+
+demo:CapabilityRecord a sh:NodeShape ;
+    sh:class schema:CreativeWork ;
+    sh:property [
+        sh:path schema:about ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path schema:mentions ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://w3id[.]org/sstim/vocab#"
+    ] ;
+    sh:property [
+        sh:path dct:source ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://"
+    ] .

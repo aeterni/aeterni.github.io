@@ -1,0 +1,17 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?tool (GROUP_CONCAT(DISTINCT ?label; separator=" | ") AS ?techniques)
+       (GROUP_CONCAT(DISTINCT STR(?source); separator=" | ") AS ?sources)
+WHERE {
+  VALUES (?tool ?technique ?source) {
+    ("BioSynCare" <https://w3id.org/sstim/vocab#techBinauralBeats> <https://biosyncare.com/about-us>)
+    ("BioSynCare" <https://w3id.org/sstim/vocab#techMonauralBeats> <https://biosyncare.com/about-us>)
+    ("music" <https://w3id.org/sstim/vocab#techBinauralBeats> <https://ttm.github.io/music/generated/music.binaural_beats.html>)
+    ("music" <https://w3id.org/sstim/vocab#techMonauralBeats> <https://ttm.github.io/music/generated/music.monaural_beats.html>)
+  }
+  ?technique skos:prefLabel ?label .
+  FILTER(LANGMATCHES(LANG(?label), "en"))
+}
+GROUP BY ?tool
+HAVING (COUNT(DISTINCT ?technique) = 2)
+ORDER BY ?tool

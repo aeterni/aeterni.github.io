@@ -1,0 +1,151 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aeterni.github.io/#organization",
+      "name": "Æterni Anima",
+      "alternateName": "Aeterni Anima",
+      "url": "https://aeterni.github.io/",
+      "email": "aeterni.anima@gmail.com",
+      "description": "An independent research and development group working in sensory stimulation, open knowledge, technology and the arts.",
+      "logo": "https://aeterni.github.io/assets/apple-touch-icon.png",
+      "image": "https://aeterni.github.io/assets/imgs/og-aeterni.jpg",
+      "sameAs": [
+        "https://github.com/aeterni",
+        "https://w3id.org/sstim/organization/aeterni-anima"
+      ],
+      "member": [
+        {
+          "@id": "https://aeterni.github.io/#renato-fabbri"
+        },
+        {
+          "@id": "https://aeterni.github.io/#riccardo-berti"
+        }
+      ],
+      "knowsAbout": [
+        "Sensory stimulation",
+        "Ontology engineering",
+        "Semantic interoperability",
+        "Sound synthesis"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aeterni.github.io/#website",
+      "name": "Æterni Anima",
+      "alternateName": "Aeterni Anima",
+      "url": "https://aeterni.github.io/",
+      "inLanguage": [
+        "en",
+        "pt-BR"
+      ],
+      "publisher": {
+        "@id": "https://aeterni.github.io/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aeterni.github.io/#renato-fabbri",
+      "name": "Renato Fabbri",
+      "url": "https://ttm.github.io/",
+      "affiliation": {
+        "@id": "https://aeterni.github.io/#organization"
+      },
+      "sameAs": [
+        "https://orcid.org/0000-0002-9699-629X",
+        "https://lattes.cnpq.br/1840472218825589",
+        "https://github.com/ttm"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aeterni.github.io/#riccardo-berti",
+      "name": "Riccardo Berti",
+      "affiliation": {
+        "@id": "https://aeterni.github.io/#organization"
+      },
+      "jobTitle": "Lead developer",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://biosyncare.com/about-us"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://doi.org/10.5281/zenodo.21286974",
+      "name": "SSTIM",
+      "alternateName": "Sensory Stimulation Vocabulary",
+      "url": "https://w3c-cg.github.io/sstim/",
+      "identifier": "10.5281/zenodo.21286974",
+      "publisher": {
+        "@id": "https://www.w3.org/groups/cg/sstim/"
+      },
+      "contributor": {
+        "@id": "https://aeterni.github.io/#organization"
+      },
+      "subjectOf": {
+        "@type": "Report",
+        "name": "SSTIM: Sensory Stimulation Vocabulary and Ontology",
+        "url": "https://w3c-cg.github.io/sstim/reports/vocabulary/"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.w3.org/groups/cg/sstim/",
+      "name": "W3C Sensory Stimulation Vocabulary Community Group",
+      "url": "https://www.w3.org/groups/cg/sstim/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aeterni.github.io/#biosyncare",
+      "name": "BioSynCare",
+      "alternateName": "Audiovisual Medicine",
+      "url": "https://biosyncare.com/",
+      "operatingSystem": "Web, iOS, Android",
+      "publisher": {
+        "@id": "https://aeterni.github.io/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aeterni.github.io/#workbench",
+      "name": "SSTIM Workbench",
+      "url": "https://w3c-cg.github.io/sstim/about/",
+      "isBasedOn": {
+        "@id": "https://doi.org/10.5281/zenodo.21286974"
+      },
+      "hasPart": {
+        "@type": "SoftwareApplication",
+        "name": "Patch Studio",
+        "url": "https://w3c-cg.github.io/sstim/creator/"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://aeterni.github.io/#music",
+      "name": "music",
+      "url": "https://ttm.github.io/music/",
+      "codeRepository": "https://github.com/ttm/music",
+      "programmingLanguage": "Python",
+      "identifier": "10.5281/zenodo.22151793",
+      "author": {
+        "@id": "https://aeterni.github.io/#renato-fabbri"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://aeterni.github.io/#consulting",
+      "name": "Sensory Technology Consulting",
+      "url": "https://aeterni.github.io/services/",
+      "provider": {
+        "@id": "https://aeterni.github.io/#organization"
+      },
+      "serviceType": "Scientific and technical consulting for sensory technology",
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Sensory technology manufacturers and service providers"
+      }
+    }
+  ]
+}

@@ -33,7 +33,12 @@ const curated = new Map([
 const aaEditions = new Map([['aa', {}], ['ufrj', { ufrj: true }]])
 const aeterniHost = ['aeterni.github.io', 'localhost', '127.0.0.1'].includes(window.location.hostname)
 
-if (aeterniHost && value === '' && curated.has(key)) {
+if (aeterniHost && !key && document.documentElement.classList.contains('ae-static-home')) {
+  const lang = document.documentElement.lang === 'pt-BR' ? 'pt' : 'en'
+  try { window.localStorage.setItem('aeterni.lang', lang) } catch { /* optional preference */ }
+  wand.modal = require('./modules/ui.js').mkModal()
+  pages.welcome2()
+} else if (aeterniHost && value === '' && curated.has(key)) {
   pages[curated.get(key)]()
   wand.router.mkFooter()
 } else if (aeterniHost && value === '' && aaEditions.has(key)) {
@@ -48,7 +53,7 @@ if (aeterniHost && value === '' && curated.has(key)) {
   document.body.appendChild(full)
 }
 
-},{"./modules/pages.js":2,"./modules/router.js":3}],2:[function(require,module,exports){
+},{"./modules/pages.js":2,"./modules/router.js":3,"./modules/ui.js":4}],2:[function(require,module,exports){
 /* global wand */
 // The site's curated pages: the landing's wiring, About, the Daimist Science
 // Manifesto, and the support, PayPal and Bitcoin pages. They are plain DOM, so the
@@ -612,7 +617,7 @@ e.stdMsg2 = () => {
         <li><strong>Amplie o círculo:</strong> aproxime parceiros, colaboradores e pessoas afins que possam se interessar por este trabalho.</li>
         <li><strong>Reúna pessoas:</strong> leve estas práticas ao seu grupo ou à sua comunidade, e conte para nós como foi.</li>
         <li><strong>Contribua com o conhecimento aberto:</strong> participe do ${sstimGroup} ou ${sstimFix('sugira uma correção ao SSTIM')}.</li>
-        <li><strong>Apoie o grupo:</strong> <a href="?angel&amp;lang=pt">contribua financeiramente</a> ou ofereça seu tempo e suas habilidades.</li>
+        <li><strong>Apoie o grupo:</strong> <a href="/?angel&amp;lang=pt">contribua financeiramente</a> ou ofereça seu tempo e suas habilidades.</li>
         <li><strong>Mantenha contato:</strong> envie suas ideias e sugestões — elas orientam os próximos passos.</li>
     </ul>
     <p>Até o menor gesto faz diferença. Obrigado.</p>
@@ -627,7 +632,7 @@ e.stdMsg2 = () => {
       <li><strong>Widen the circle:</strong> introduce partners, collaborators and kindred spirits who might care about this work.</li>
       <li><strong>Gather people:</strong> bring these practices to your own group or community, and tell us how it goes.</li>
       <li><strong>Shape open knowledge:</strong> join the ${sstimGroup}, or ${sstimFix('suggest a correction to SSTIM')}.</li>
-      <li><strong>Support the group:</strong> <a href="?angel">contribute financially</a> or lend your time and skills.</li>
+      <li><strong>Support the group:</strong> <a href="/?angel">contribute financially</a> or lend your time and skills.</li>
       <li><strong>Stay in touch:</strong> send us your thoughts and suggestions — they shape where this goes next.</li>
   </ul>
   <p>Even the smallest gesture makes a difference. Thank you.</p>

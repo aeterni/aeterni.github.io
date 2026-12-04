@@ -1,5 +1,8 @@
 # Æterni Anima — aeterni.github.io
-# The site is fully self-contained: scripts/ holds the sources. browserify builds
+# npm run build:site renders the bilingual pages, sitemap and example data from
+# tools/site-content.mjs and tools/site-demo.mjs. Commit those generated files
+# alongside their sources: GitHub Pages serves the files directly from master.
+# The site is self-contained: scripts/ holds the sources. browserify builds
 # scripts/light.js into scripts/light.bundle.js, the small bundle index.html loads
 # for the curated pages; scripts/aa.js into scripts/aa.bundle.js, the AA page's own,
 # which the small one loads for ?aa and ?ufrj; and scripts/main.js into

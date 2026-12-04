@@ -1,0 +1,80 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@id": "https://aeterni.github.io/services/demo/capabilities.jsonld",
+  "@type": "schema:Dataset",
+  "schema:name": "Documented auditory-stimulation capabilities",
+  "schema:description": "A sample of source-linked software capability mappings published by Æterni Anima.",
+  "schema:publisher": {
+    "@id": "https://aeterni.github.io/#organization"
+  },
+  "schema:isBasedOn": {
+    "@id": "https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/0.21.0/sstim-vocab.ttl"
+  },
+  "dct:conformsTo": {
+    "@id": "https://aeterni.github.io/services/demo/capabilities.shacl.ttl#CapabilityDataset"
+  },
+  "schema:url": {
+    "@id": "https://aeterni.github.io/services/#demo"
+  },
+  "schema:hasPart": [
+    {
+      "@id": "https://aeterni.github.io/services/#biosyncare-techBinauralBeats",
+      "@type": "schema:CreativeWork",
+      "schema:name": "BioSynCare · Binaural beats",
+      "schema:about": {
+        "@id": "https://aeterni.github.io/#biosyncare"
+      },
+      "schema:mentions": {
+        "@id": "https://w3id.org/sstim/vocab#techBinauralBeats"
+      },
+      "dct:source": {
+        "@id": "https://biosyncare.com/about-us"
+      }
+    },
+    {
+      "@id": "https://aeterni.github.io/services/#biosyncare-techMonauralBeats",
+      "@type": "schema:CreativeWork",
+      "schema:name": "BioSynCare · Monaural beats",
+      "schema:about": {
+        "@id": "https://aeterni.github.io/#biosyncare"
+      },
+      "schema:mentions": {
+        "@id": "https://w3id.org/sstim/vocab#techMonauralBeats"
+      },
+      "dct:source": {
+        "@id": "https://biosyncare.com/about-us"
+      }
+    },
+    {
+      "@id": "https://aeterni.github.io/services/#music-techBinauralBeats",
+      "@type": "schema:CreativeWork",
+      "schema:name": "music · Binaural beats",
+      "schema:about": {
+        "@id": "https://aeterni.github.io/#music"
+      },
+      "schema:mentions": {
+        "@id": "https://w3id.org/sstim/vocab#techBinauralBeats"
+      },
+      "dct:source": {
+        "@id": "https://ttm.github.io/music/generated/music.binaural_beats.html"
+      }
+    },
+    {
+      "@id": "https://aeterni.github.io/services/#music-techMonauralBeats",
+      "@type": "schema:CreativeWork",
+      "schema:name": "music · Monaural beats",
+      "schema:about": {
+        "@id": "https://aeterni.github.io/#music"
+      },
+      "schema:mentions": {
+        "@id": "https://w3id.org/sstim/vocab#techMonauralBeats"
+      },
+      "dct:source": {
+        "@id": "https://ttm.github.io/music/generated/music.monaural_beats.html"
+      }
+    }
+  ]
+}
