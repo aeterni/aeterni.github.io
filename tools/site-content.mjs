@@ -67,6 +67,8 @@ function home (lang) {
   const lead = pt
     ? 'Somos um grupo independente de pesquisa e desenvolvimento. Criamos tecnologias sensoriais e construímos infraestrutura aberta para descrever, compartilhar e investigar seus usos.'
     : 'We are an independent research and development group. We build sensory technologies and open infrastructure to describe, share and investigate how they are used.'
+  const maintainers = link(paths.about[lang], pt ? 'Renato Fabbri e Riccardo Berti' : 'Renato Fabbri and Riccardo Berti')
+  const preview = bsc + (pt ? 'pt/' : '') + '#landing-how-it-works'
   const projects = [
     project('sstim', paths.research[lang], pt ? 'Pesquisa e conhecimento aberto' : 'Research and open knowledge', pt
       ? 'Contribuímos para o SSTIM, vocabulário de estimulação sensorial, e publicamos código, modelos e resultados de pesquisa com referências que podem ser citadas.'
@@ -86,16 +88,20 @@ function home (lang) {
   ${logo}
   <h1>Æterni Anima</h1>
   <p class="atag">${tag}</p>
-  <p class="alead">${lead}</p>
+  <p class="alead">${lead} ${pt ? `O grupo é mantido por ${maintainers}.` : `${maintainers} maintain the group.`}</p>
   ${cta(
-    button(paths.research[lang], pt ? 'Conheça a pesquisa' : 'Explore our research', true),
-    button(paths.services[lang], pt ? 'Veja os serviços' : 'Explore our services')
+    button(preview, pt ? 'Ouça uma prévia grátis do BioSynCare' : 'Try a free BioSynCare preview', true),
+    button(paths.services[lang], pt ? 'Converse sobre um projeto-piloto pago de tecnologia sensorial' : 'Discuss a paid sensory technology pilot')
   )}
+  <p class="acue">${pt ? 'Ouça uma prévia no navegador, sem precisar de conta.' : 'Play a short preview in your browser. No account needed.'}</p>
   <label class="site-breath-control"><input class="site-breath" type="checkbox" /> ${pt ? 'Pausar animação' : 'Pause animation'}</label>
 </header>
 <section class="asec" id="${pt ? 'projetos' : 'projects'}">
   <h2 class="asec-title">${pt ? 'O que fazemos' : 'Our work'}</h2>
   <ul class="agrid">${projects}</ul>
+  <p>${pt
+    ? `A Æterni Anima presta consultoria de forma independente. O ${link(community, 'Grupo Comunitário do SSTIM no W3C')} governa o vocabulário por meio de um processo público.`
+    : `Æterni Anima provides consulting independently. The ${link(community, 'W3C SSTIM Community Group')} governs the vocabulary through a public process.`}</p>
 </section>
 <section class="asec">
   <h2 class="asec-title">${pt ? 'Arte, cultura e cooperação' : 'Art, culture and cooperation'}</h2>
