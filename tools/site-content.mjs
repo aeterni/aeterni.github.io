@@ -4,7 +4,21 @@ const sstim = 'https://w3c-cg.github.io/sstim/'
 const community = 'https://www.w3.org/groups/cg/sstim/'
 const report = sstim + 'reports/vocabulary/'
 const bsc = 'https://biosyncare.com/'
+// Visible links to BioSynCare carry UTM tags, so BioSynCare's GA4 can attribute
+// the visits and purchases that start here (it reads them from the landing
+// address, and BioSynCare keeps the query string through its locale redirects).
+// utm_content names the page the link is on. The JSON-LD and the services demo
+// keep plain URLs: they identify and cite BioSynCare, they are not navigation.
+const utm = page => `utm_source=aeterni&utm_medium=referral&utm_content=${page}`
+const bscLink = (path, page) => {
+  const [base, hash] = path.split('#')
+  return bsc + base + '?' + utm(page).replaceAll('&', '&amp;') + (hash ? '#' + hash : '')
+}
+// Google Play hands the referrer to Firebase Analytics on first open. The App
+// Store link stays plain: its campaign links need App Store Connect's provider token.
+const playLink = page => 'https://play.google.com/store/apps/details?id=com.biosyncare.app&amp;referrer=' + encodeURIComponent(utm(page))
 const music = 'https://ttm.github.io/music/'
+const sponsor = 'https://github.com/sponsors/ttm'
 const orcid = 'https://orcid.org/0000-0002-9699-629X'
 const lattes = 'https://lattes.cnpq.br/1840472218825589'
 const logo = '<div class="abreath" aria-hidden="true"><span class="aring"></span><span class="aring"></span><span class="aring"></span><p class="amark">Æ</p></div>'
@@ -68,7 +82,7 @@ function home (lang) {
     ? 'Somos um grupo independente de pesquisa e desenvolvimento. Criamos tecnologias sensoriais e construímos infraestrutura aberta para descrever, compartilhar e investigar seus usos.'
     : 'We are an independent research and development group. We build sensory technologies and open infrastructure to describe, share and investigate how they are used.'
   const maintainers = link(paths.about[lang], pt ? 'Renato Fabbri e Riccardo Berti' : 'Renato Fabbri and Riccardo Berti')
-  const preview = bsc + (pt ? 'pt/' : '') + '#landing-how-it-works'
+  const preview = bscLink((pt ? 'pt/' : '') + '#landing-how-it-works', 'home')
   const projects = [
     project('sstim', paths.research[lang], pt ? 'Pesquisa e conhecimento aberto' : 'Research and open knowledge', pt
       ? 'Contribuímos para o SSTIM, vocabulário de estimulação sensorial, e publicamos código, modelos e resultados de pesquisa com referências que podem ser citadas.'
@@ -178,14 +192,14 @@ const technology = {
     lead: 'Our work spans everyday sensory experiences, open reference software and programmable sound synthesis.',
     body: section('BioSynCare',
       paragraph('BioSynCare is an Æterni Anima application for guided breathing and composed sensory sessions for focus, relaxation, meditation and sleep preparation. Originally called Audiovisual Medicine, it is available on the web, iOS and Android.') +
-      paragraph(`The project documents the techniques used in its sessions and the evidence and limitations behind them. ${link(bsc + 'about-us', 'Read about its approach and team')}.`) +
-      cta(button(bsc, 'Open BioSynCare', true), button('https://apps.apple.com/app/id6754856451', 'App Store'), button('https://play.google.com/store/apps/details?id=com.biosyncare.app', 'Google Play')), 'biosyncare') +
+      paragraph(`The project documents the techniques used in its sessions and the evidence and limitations behind them. ${link(bscLink('about-us', 'technology'), 'Read about its approach and team')}.`) +
+      cta(button(bscLink('', 'technology'), 'Open BioSynCare', true), button('https://apps.apple.com/app/id6754856451', 'App Store'), button(playLink('technology'), 'Google Play')), 'biosyncare') +
       section('SSTIM Workbench and Patch Studio',
         paragraph(`The Community Group’s ${link(sstim + 'about/', 'open reference environment')} includes a graph navigator, a SPARQL workbench and Patch Studio, an in-browser editor for building and inspecting audiovisual patches. The Workbench lets people explore SSTIM and test how the vocabulary describes working examples.`) +
         cta(button(sstim, 'Explore SSTIM Workbench'), button(sstim + 'creator/', 'Open Patch Studio'), button('https://github.com/w3c-cg/sstim', 'Source code')), 'workbench') +
       section('music',
-        paragraph('An open-source Python library led by Renato Fabbri for synthesis, audio signal processing and musical structures. Its sensory-stimulation functions can render sound and work with SSTIM descriptions.') +
-        cta(button(music, 'Documentation'), button('https://github.com/ttm/music', 'Source code'), button('https://pypi.org/project/music/', 'PyPI')), 'music')
+        paragraph('An open-source Python library led by Renato Fabbri for synthesis, audio signal processing and musical structures. Its sensory-stimulation functions can render sound and work with SSTIM descriptions. To support its development, you can sponsor Renato Fabbri on GitHub.') +
+        cta(button(music, 'Documentation'), button('https://github.com/ttm/music', 'Source code'), button('https://pypi.org/project/music/', 'PyPI'), button(sponsor, 'Sponsor on GitHub')), 'music')
   },
   pt: {
     title: 'Tecnologia sensorial e software aberto',
@@ -195,14 +209,14 @@ const technology = {
     lead: 'Desenvolvemos experiências sensoriais para o dia a dia, software aberto de referência e ferramentas de síntese sonora programável.',
     body: section('BioSynCare',
       paragraph('O BioSynCare é um aplicativo da Æterni Anima com sessões sensoriais e de respiração guiada para foco, relaxamento, meditação e preparação para o sono. Antes chamado Audiovisual Medicine, está disponível na web, no iOS e no Android.') +
-      paragraph(`O projeto documenta as técnicas usadas nas sessões, as evidências disponíveis e suas limitações. ${link(bsc + 'pt/about-us', 'Conheça a abordagem e a equipe')}.`) +
-      cta(button(bsc + 'pt/', 'Abra o BioSynCare', true), button('https://apps.apple.com/app/id6754856451', 'App Store'), button('https://play.google.com/store/apps/details?id=com.biosyncare.app', 'Google Play')), 'biosyncare') +
+      paragraph(`O projeto documenta as técnicas usadas nas sessões, as evidências disponíveis e suas limitações. ${link(bscLink('pt/about-us', 'technology'), 'Conheça a abordagem e a equipe')}.`) +
+      cta(button(bscLink('pt/', 'technology'), 'Abra o BioSynCare', true), button('https://apps.apple.com/app/id6754856451', 'App Store'), button(playLink('technology'), 'Google Play')), 'biosyncare') +
       section('SSTIM Workbench e Patch Studio',
         paragraph(`O ${link(sstim + 'about/', 'ambiente aberto de referência')} do Grupo Comunitário reúne um navegador de grafos, uma ferramenta de consultas SPARQL e o Patch Studio, editor de patches audiovisuais que funciona no navegador. O Workbench permite explorar o SSTIM e testar como o vocabulário descreve exemplos funcionais.`) +
         cta(button(sstim, 'Explore o SSTIM Workbench'), button(sstim + 'creator/', 'Abra o Patch Studio'), button('https://github.com/w3c-cg/sstim', 'Código-fonte')), 'workbench') +
       section('music',
-        paragraph('Biblioteca Python de código aberto conduzida por Renato Fabbri para síntese, processamento de sinais de áudio e estruturas musicais. Suas funções de estimulação sensorial geram sons e trabalham com descrições SSTIM.') +
-        cta(button(music, 'Documentação'), button('https://github.com/ttm/music', 'Código-fonte'), button('https://pypi.org/project/music/', 'PyPI')), 'music')
+        paragraph('Biblioteca Python de código aberto conduzida por Renato Fabbri para síntese, processamento de sinais de áudio e estruturas musicais. Suas funções de estimulação sensorial geram sons e trabalham com descrições SSTIM. Para apoiar o desenvolvimento, você pode patrocinar Renato Fabbri no GitHub.') +
+        cta(button(music, 'Documentação'), button('https://github.com/ttm/music', 'Código-fonte'), button('https://pypi.org/project/music/', 'PyPI'), button(sponsor, 'Patrocine no GitHub')), 'music')
   }
 }
 
@@ -215,7 +229,7 @@ const about = {
     lead: 'Æterni Anima, also written Aeterni Anima, is an independent research and development group established in December 2020 and led by Renato Fabbri.',
     body: section('Mission',
       paragraph('We seek to extend and enrich life through scientific inquiry, technology and artistic practice. We pursue accessible tools and open, citable knowledge for work on health, performance, well-being and longevity, with claims tied to the evidence available.') +
-      paragraph(`Our activities include developing ${link(bsc, 'BioSynCare')}, contributing to ${link(sstim, 'SSTIM')}, creating ${link(paths.arts.en, 'artistic and cultural resources')}, and providing ${link(paths.services.en, 'technical consulting')}. We value openness and cooperation across those activities.`)) +
+      paragraph(`Our activities include developing ${link(bscLink('', 'about'), 'BioSynCare')}, contributing to ${link(sstim, 'SSTIM')}, creating ${link(paths.arts.en, 'artistic and cultural resources')}, and providing ${link(paths.services.en, 'technical consulting')}. We value openness and cooperation across those activities.`)) +
       section('People', `<div class="site-grid">
   <article id="renato-fabbri"><h3>Renato Fabbri, PhD</h3>
     <p>Physicist, software architect and composer. Renato leads the group’s research and systems architecture. He holds an MSc in Applied Physics and a PhD in Computational Physics. He co-chairs the W3C Sensory Stimulation Vocabulary Community Group.</p>
@@ -223,7 +237,7 @@ const about = {
   </article>
   <article id="riccardo-berti"><h3>Riccardo Berti</h3>
     <p>Lead developer and musician. Riccardo leads much of BioSynCare’s application development, product iteration, releases and day-to-day user support.</p>
-    <p>${link(bsc + 'about-us', 'BioSynCare team profile')}</p>
+    <p>${link(bscLink('about-us', 'about'), 'BioSynCare team profile')}</p>
   </article>
 </div>`) +
       section('Earlier communities', paragraph(`The group’s history includes ${link('https://www.facebook.com/groups/arcturianart', 'Arcturian Art')}, ${link('https://www.facebook.com/groups/mentaliz', 'Mentaliz')} and an earlier WhatsApp community. Those groups are now inactive.`))
@@ -236,7 +250,7 @@ const about = {
     lead: 'A Æterni Anima, também grafada Aeterni Anima, é um grupo independente de pesquisa e desenvolvimento criado em dezembro de 2020 e liderado por Renato Fabbri.',
     body: section('Missão',
       paragraph('Buscamos estender e enriquecer a vida por meio da investigação científica, da tecnologia e da prática artística. Desenvolvemos ferramentas acessíveis e conhecimento aberto e citável para iniciativas de saúde, desempenho, bem-estar e longevidade, sempre com afirmações fundamentadas nas evidências disponíveis.') +
-      paragraph(`Entre nossas atividades estão o desenvolvimento do ${link(bsc, 'BioSynCare')}, contribuições ao ${link(sstim, 'SSTIM')}, a criação de ${link(paths.arts.pt, 'recursos artísticos e culturais')} e a prestação de ${link(paths.services.pt, 'consultoria técnica')}. A abertura e a cooperação orientam essas atividades.`)) +
+      paragraph(`Entre nossas atividades estão o desenvolvimento do ${link(bscLink('pt/', 'about'), 'BioSynCare')}, contribuições ao ${link(sstim, 'SSTIM')}, a criação de ${link(paths.arts.pt, 'recursos artísticos e culturais')} e a prestação de ${link(paths.services.pt, 'consultoria técnica')}. A abertura e a cooperação orientam essas atividades.`)) +
       section('Equipe', `<div class="site-grid">
   <article id="renato-fabbri"><h3>Renato Fabbri, PhD</h3>
     <p>Físico, arquiteto de software e compositor. Renato lidera a pesquisa e a arquitetura dos sistemas do grupo. É mestre em Física Aplicada, doutor em Física Computacional e copreside o Grupo Comunitário do W3C sobre Vocabulário de Estimulação Sensorial.</p>
@@ -244,7 +258,7 @@ const about = {
   </article>
   <article id="riccardo-berti"><h3>Riccardo Berti</h3>
     <p>Desenvolvedor líder e músico. Riccardo conduz grande parte do desenvolvimento e da evolução do BioSynCare, de seus lançamentos e do suporte cotidiano aos usuários.</p>
-    <p>${link(bsc + 'pt/about-us', 'Perfil da equipe BioSynCare')}</p>
+    <p>${link(bscLink('pt/about-us', 'about'), 'Perfil da equipe BioSynCare')}</p>
   </article>
 </div>`) +
       section('Comunidades anteriores', paragraph(`A história do grupo inclui ${link('https://www.facebook.com/groups/arcturianart', 'Arcturian Art')}, ${link('https://www.facebook.com/groups/mentaliz', 'Mentaliz')} e uma comunidade de WhatsApp. Esses grupos estão inativos.`))
