@@ -22,7 +22,8 @@ Also published:
   (`capabilities.jsonld`), the query (`capabilities.rq`) and the rules the data must meet
   (`capabilities.shacl.ttl`).
 - `/quiet-alarm/privacy.html` and `/quiet-alarm/terms.html`: the policies of Quiet Alarm, an
-  app by Riccardo Berti.
+  app by Riccardo Berti. `/quiet-alarm/privacyPolicy.html` and `/quiet-alarm/termsOfUse.html`
+  show the same texts; GitHub Pages makes them from the Markdown files.
 
 `404.html` forwards a few short addresses: `/support`, `/donate` and `/angel` to the support
 page, `/apoie` to the support page in Portuguese, `/sobre` to `/pt/sobre/`, and `/daimesm` to

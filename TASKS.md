@@ -128,6 +128,7 @@ Delete a task when it is done; git keeps the history.
 
 - [ ] **Update the GitHub page of the repository.** Its description, "home for the Aeterni
   initiative", is not how the group describes itself now, and its website field is empty.
+  GitHub Pages also puts that description in the two Quiet Alarm pages it makes from Markdown.
 
 ## From time to time
 
