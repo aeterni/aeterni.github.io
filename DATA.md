@@ -73,12 +73,16 @@ making sessions, recording communities, creating syncs, seeding and dumping. The
 site asks for the key the first time a page needs it and remembers it in that
 browser — the session maker does this on opening.
 
-Also refused, always: `$where`, `$function`, `$accumulator`, `$merge`, `$out`,
-deletes without a query, and bodies over 4 MB.
+Refused even with the key: `$where`, `$function`, `$accumulator`, `$merge`, `$out`,
+and deletes without a query. Without the key, so are compressed bodies and bodies
+over 4 MB; seeding sends both.
 
-Not done yet: rate limiting. A query touching a trimmed field makes the function
-read every full document in a collection, which is a cheap way for someone to
-burn the Netlify quota.
+Anyone can ask for `stats`, which returns only the number of documents in each
+collection.
+
+Not done yet: rate limiting (it is in [TASKS.md](TASKS.md)). A query touching a
+trimmed field makes the function read every full document in a collection, which is
+a cheap way for someone to burn the Netlify quota.
 
 The admin key lives in `~/.config/aeterni/admin-key` on Renato's machine and in
 the site's `ADMIN_KEY` environment variable. Never commit it.
@@ -91,32 +95,44 @@ falls back to its saved login (renato.fabbri@) — no logging in and out:
 
 ```sh
 make data-deploy   # deploy the function to aeterni-data.netlify.app
-make data-seed     # load the backups into it (replaces what is there)
+make data-seed     # load the February 2024 exports into it (read the warning first)
 ```
+
+**Seeding hides everything newer.** It replaces each collection's index with the
+one it loads, so whatever was made after that export disappears from the site. The
+documents stay in the store, but nothing lists them any more. Restoring a dump does
+the same to whatever is newer than the dump. Run `make data-dump` before either.
 
 `make data-seed` reads the February 2024 exports in
 `~/repos/generalDataBackup/backups/` (see `FILES` in `tools/seed-data.mjs`).
-They hold personal data and stay out of this repository.
+They hold personal data and stay out of this repository. One of them is BSON, so
+seeding needs `bsondump`, from the MongoDB Database Tools.
 
 Those exports are the only reason this data still exists, and they stop at
 February 2024. Everything made since — sessions, communities, syncs, shouts —
-exists only in the live store, so copy it out now and then:
+exists only in the live store and in the dumps you take, so take one regularly:
 
 ```sh
 make data-dump     # → ~/repos/generalDataBackup/aeterni-store/<date>/
 ```
 
-To put a dump back:
+To put a dump back, give its folder in place of `YYYY_MM_DD`:
 
 ```sh
-node tools/seed-data.mjs --api $(DATA_API) --key-file $(ADMIN_KEY_FILE) --dump <dir>
+node tools/seed-data.mjs --api https://aeterni-data.netlify.app/api/data \
+  --key-file ~/.config/aeterni/admin-key \
+  --dump ~/repos/generalDataBackup/aeterni-store/YYYY_MM_DD
 ```
 
 (verified: a dump restored into an empty store gives the same 8,412 documents).
 
-To change the admin key: write a new one to `~/.config/aeterni/admin-key`, then
-`env -u NETLIFY_AUTH_TOKEN NETLIFY_SITE_ID=<DATA_SITE> netlify env:set ADMIN_KEY "$(cat ~/.config/aeterni/admin-key)"`
-and `make data-deploy`.
+To change the admin key, write a new one to `~/.config/aeterni/admin-key`, then:
+
+```sh
+env -u NETLIFY_AUTH_TOKEN NETLIFY_SITE_ID=38c489fa-54a9-487a-9d9c-bbbeedacde26 \
+  netlify env:set ADMIN_KEY "$(cat ~/.config/aeterni/admin-key)"
+make data-deploy
+```
 
 ## Running it locally
 
@@ -125,6 +141,12 @@ make data-local        # the function on :8788, data in .data/ (gitignored)
 make data-seed-local   # in another terminal, once: load the backups into .data/
 make serve             # the site on :8123
 ```
+
+When a page asks for the admin key, the local one is `local`.
+
+The function answers pages from https://aeterni.github.io and, locally, only from
+port 8123, so pages that `make d` serves on 8080 can't read data. To let another
+address in, name it: `ALLOWED_ORIGINS=http://localhost:8080 make data-local`.
 
 Served from `localhost`, `data.js` calls `http://localhost:8788/api/data`.
 Set `window.AETERNI_API` in the page to point anywhere else — for example at

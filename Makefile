@@ -12,15 +12,16 @@
 i:
 	npm ci
 
-# build the three bundles from the sources:
+# build the pages and the three bundles from their sources:
 b:
 	npm run build
 
-# dev loop: rebuild on change and serve through app.js (port 8080):
+# rebuild on change and serve through app.js (port 8080). For now it rebuilds in a loop,
+# and stopping it can leave an empty bundle (see TASKS.md); prefer make b and make serve:
 d:
 	npm run dev
 
-# static preview without node (port 8123; use when 8080 is busy):
+# static preview without node, on the only local port the data function answers (8123):
 serve:
 	python3 -m http.server 8123 -d .
 
@@ -33,6 +34,7 @@ lint:
 brand:
 	node tools/render-brand.mjs
 
+# fix the code style with standard (doesn't run for now; see TASKS.md):
 fix:
 	npm run fixme
 
@@ -50,7 +52,8 @@ BACKUPS = $(HOME)/repos/generalDataBackup/backups
 data-deploy:
 	$(NETLIFY) deploy --prod
 
-# load the database backups into the deployed function (replaces what is there):
+# load the February 2024 exports into the deployed function. This hides everything made
+# since then: run make data-dump first (see DATA.md):
 data-seed:
 	node tools/seed-data.mjs --api $(DATA_API) --key-file $(ADMIN_KEY_FILE) --backups $(BACKUPS)
 
@@ -63,6 +66,6 @@ data-seed-local:
 	ADMIN_KEY=local node tools/seed-data.mjs --backups $(BACKUPS)
 
 # copy the live store into ~/repos/generalDataBackup/aeterni-store/<date>/
-# (restore one with: node tools/seed-data.mjs --api $(DATA_API) --key-file $(ADMIN_KEY_FILE) --dump <dir>)
+# (DATA.md says how to restore one):
 data-dump:
 	node tools/dump-data.mjs --api $(DATA_API) --key-file $(ADMIN_KEY_FILE)

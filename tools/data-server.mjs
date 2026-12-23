@@ -1,5 +1,5 @@
-// Run the data function locally, on the port transfer.js expects when the site
-// is served from localhost (see DATA.md):
+// Run the data function locally, on the port scripts/modules/data.js expects when the
+// site is served from localhost (see DATA.md):
 //
 //   AETERNI_DATA_DIR=.data ADMIN_KEY=local node tools/data-server.mjs
 //

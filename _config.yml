@@ -1,0 +1,4 @@
+# GitHub Pages publishes everything in this repository, and turns Markdown files into web
+# pages. These files are for the people who maintain the site, so it leaves them out.
+exclude: [README.md, ROUTES.md, DATA.md, TASKS.md, Makefile, app.js, nodemon.json,
+  eslint.config.mjs, package.json, package-lock.json, netlify, netlify.toml, tools]
