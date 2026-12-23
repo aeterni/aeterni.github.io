@@ -14,9 +14,9 @@ window.wand = {
 }
 const pages = require('./modules/pages.js')
 
-// Social sites and newsletters add tracking parameters to shared links (?fbclid=…,
+// Ad networks, social sites and newsletters add tracking parameters to links (?fbclid=…,
 // &utm_source=…); drop them first, as main.js does, so they cannot pick the route.
-const kept = window.location.search.slice(1).split('&').filter(p => p && !/^(fbclid|gclid|utm_[a-z]+)=/.test(p))
+const kept = window.location.search.slice(1).split('&').filter(p => p && !wand.router.isTracking(p))
 const cleanSearch = kept.length ? '?' + kept.join('&') : ''
 if (cleanSearch !== window.location.search) {
   window.history.replaceState(null, '', window.location.pathname + cleanSearch + window.location.hash)
@@ -473,6 +473,10 @@ e.urlArgument = (arg, rotOrFun) => {
     return rotOrFun ? wand.utils.rot(a) : a
   }
 }
+
+// Parameters that ad networks, social sites and newsletters add to links (utm_source=…,
+// gclid=…). They name no page. tools/site-legacy.js, in the page's head, has the same list.
+e.isTracking = part => /^(?:utm_[a-z_]+|gad_[a-z]+|(?:fb|g|d|tt|tw)clid|[gw]braid|msclkid|igsh(?:id)?|mc_[ce]id|li_fat_id)=/i.test(part)
 
 e.urlAllArguments = () => {
   const urlParams = new URLSearchParams(window.location.search)

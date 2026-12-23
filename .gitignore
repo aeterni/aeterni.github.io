@@ -3,3 +3,5 @@ node_modules/
 .netlify/
 netlify-public/
 .data/
+# what an interrupted build leaves:
+*.tmp-browserify-*

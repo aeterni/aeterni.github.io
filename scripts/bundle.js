@@ -191269,10 +191269,10 @@ window.wand = {
   unloadFuncs: []
 }
 
-// Social sites and newsletters add tracking parameters to shared links (?fbclid=…,
+// Ad networks, social sites and newsletters add tracking parameters to links (?fbclid=…,
 // &utm_source=…). The router reads the first parameter as the page (and key=value as a
-// sync session), so they must go before it looks, or the page never loads.
-const kept = window.location.search.slice(1).split('&').filter(p => p && !/^(fbclid|gclid|utm_[a-z]+)=/.test(p))
+// sync session), so they must go before it looks.
+const kept = window.location.search.slice(1).split('&').filter(p => p && !wand.router.isTracking(p))
 const cleanSearch = kept.length ? '?' + kept.join('&') : ''
 if (cleanSearch !== window.location.search) {
   window.history.replaceState(null, '', window.location.pathname + cleanSearch + window.location.hash)
@@ -191285,6 +191285,10 @@ if (langAt !== -1) {
   uargs.keys.splice(langAt, 1)
   uargs.values.splice(langAt, 1)
 }
+
+// The address names nothing that exists: open the home page, in the same language. It
+// takes this address's place in the history, so that Back does not return here.
+const goHome = () => window.location.replace(document.documentElement.classList.contains('lang-pt') ? '/pt/' : '/')
 
 // page is first arg key without value
 // meditation is the same, but starts with _ (version 1)
@@ -191314,6 +191318,7 @@ if (uargs.keys[0] === 'doc') {
     }
     //  , $or: [{ 'header.datetime': { $gte: new Date('2021-04-29') } }, { 'header.onlyOnce': { $exists: true } }] }
     wand.transfer[k[0] === '@' ? 'findAll' : 'findAny'](query).then(r => {
+      if (!r || r.length === 0) return goHome() // findAll answers with a list
       wand.currentSet = r
       // use r.lemniscate to decide model2 or 3
       // if (r.visSetting.lemniscate > 30) wand.currentMed = new wand.med.Model3(r, Boolean(r.header.ancestral))
@@ -191332,6 +191337,7 @@ if (uargs.keys[0] === 'doc') {
   const userRef = uargs.values[0]
   console.log(`sync with id: ${syncId}, user: ${userRef}`)
   wand.transfer.fAll.of4b({ syncId }).then(r => {
+    if (!r) return goHome()
     console.log('data', r)
     wand.currentSync = new wand.conductor.Sync(r, userRef)
   })
@@ -191340,7 +191346,7 @@ if (!found) { // includes empty/no URL parameters:
   if (uargs.keys.length === 0) {
     wand.test.welcome()
   } else {
-    window.open(window.location.origin, '_self')
+    goHome()
   }
 }
 
@@ -198890,6 +198896,10 @@ e.urlArgument = (arg, rotOrFun) => {
     return rotOrFun ? wand.utils.rot(a) : a
   }
 }
+
+// Parameters that ad networks, social sites and newsletters add to links (utm_source=…,
+// gclid=…). They name no page. tools/site-legacy.js, in the page's head, has the same list.
+e.isTracking = part => /^(?:utm_[a-z_]+|gad_[a-z]+|(?:fb|g|d|tt|tw)clid|[gw]braid|msclkid|igsh(?:id)?|mc_[ce]id|li_fat_id)=/i.test(part)
 
 e.urlAllArguments = () => {
   const urlParams = new URLSearchParams(window.location.search)

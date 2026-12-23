@@ -31,21 +31,24 @@ the manifesto.
 
 ## How a `/?…` address is read
 
-1. Tracking parameters (`fbclid`, `gclid`, `utm_…`) are ignored.
+1. Tracking parameters are ignored: `utm_…`, `gad_…`, `gclid`, `fbclid`, `msclkid`, `igsh`
+   and others that ad networks, social sites and newsletters add. `scripts/modules/router.js`
+   has the list.
 2. `lang=en` or `lang=pt` sets the language. Without it, the visitor's earlier choice
    counts, then the browser's language.
 3. The first parameter that is left decides what opens:
 
 | Address | Opens |
 |---|---|
-| `/?name` | the page called `name`, from the lists below. An unknown name opens the home page |
+| `/?name` | the page called `name`, from the lists below |
 | `/?.name`, `/?-name`, `/?@name`, `/?_name` | an audiovisual session |
 | `/?name=value` | a synchronized session, whatever the name is |
 
 `/?about` now forwards to `/about/` or `/pt/sobre/`, and `/?lang=pt` to `/pt/`.
 
-Any parameter the site doesn't know is taken for a synchronized session, and a session that
-doesn't exist never finishes loading. Both are in [TASKS.md](TASKS.md).
+A page or session that doesn't exist opens the home page; only `/?_name` says so instead. Any
+other parameter opens it too, such as `/?ref=news`: the site takes it for a synchronized
+session, looks for it, and finds none.
 
 ## Pages the current site links to
 

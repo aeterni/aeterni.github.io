@@ -8,23 +8,10 @@ Delete a task when it is done; git keeps the history.
 
 ## Visitors run into these
 
-- [ ] **A link with an unfamiliar parameter never finishes loading.** Examples are
-  `/?gad_source=1`, `/?msclkid=…` and `/?ref=…`, which ad networks, newsletters and other
-  sites add to links. The site takes any `/?name=value` for a synchronized session, and when
-  there is none, `scripts/main.js` fails with the loading screen still up.
-  *Fix (tested):* where `main.js` receives the result of `of4b`, open the home page if it is
-  empty, as already happens for unknown page names.
-
-- [ ] **A link to a session that doesn't exist never finishes loading** (`/?.name`,
-  `/?-name`, `/?@name`). The error message in `scripts/modules/med/baseModel.js` ("Failed to
-  retrieve the session artifact") reads the name from the missing session and fails itself.
-  *Fix (tested):* the same check in `main.js`, where it receives the result of `findAny` or
-  `findAll`. Telling the visitor that the session doesn't exist would be better still.
-
-- [ ] **Three lists of tracking parameters disagree.** `tools/site-legacy.js` accepts names
-  such as `utm_source_platform`; `scripts/light.js` and `scripts/main.js` don't. With that
-  parameter, the home page loads the 8 MB bundle and shows a second footer.
-  *Fix:* use the pattern from `site-legacy.js` in all three.
+- [ ] **Say why a session doesn't open.** A link to a session that doesn't exist opens the
+  home page without a word. When the data function doesn't answer, the session's page stays
+  on the loading screen.
+  *Fix:* show a message in both cases, from where `scripts/main.js` looks the session up.
 
 - [ ] **Old pages make offers that look out of date.** `/?communion` invites people to three
   daily video meetings. `/?wiki` asks for donations to the Pix key `compowiki`, which can't be
@@ -48,16 +35,6 @@ Delete a task when it is done; git keeps the history.
 
 ## Building and checking
 
-- [ ] **`make d` rebuilds in a loop**: 10 restarts in 45 seconds. `nodemon` sees
-  `scripts/aa.bundle.js` change and builds again.
-  *Fix (tested):* add that file to `ignore` in `nodemon.json`.
-
-- [ ] **An interrupted build leaves an empty bundle.** The shell empties the file before
-  browserify writes to it. Together with the loop above, stopping `make d` can leave
-  `scripts/aa.bundle.js` at 0 bytes.
-  *Fix (tested):* in `package.json`, write each bundle with `-o scripts/aa.bundle.js` instead
-  of `> scripts/aa.bundle.js`. The old file then stays until the new one is complete.
-
 - [ ] **`make lint` always fails**, so nobody can use it. Of its 841 errors, 794 are in
   `scripts/bundleBack.js`, an old build. The other 47 are unused arguments in older modules.
   *Fix (tested, no errors left):* in `eslint.config.mjs`, ignore `scripts/bundleBack.js` and
@@ -69,7 +46,7 @@ Delete a task when it is done; git keeps the history.
 
 - [ ] **Nothing checks a push.** A GitHub Actions workflow could run:
   - `npm ci`, `npm run build` and `git diff --exit-code`, which fails when someone forgot to
-    rebuild or committed an empty bundle;
+    rebuild;
   - `npm run lint`, once it passes;
   - `services/demo/capabilities.jsonld` against its rules in `capabilities.shacl.ttl`, for
     example with pySHACL. The data meets them today, but the build never checks.

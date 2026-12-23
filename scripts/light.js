@@ -13,9 +13,9 @@ window.wand = {
 }
 const pages = require('./modules/pages.js')
 
-// Social sites and newsletters add tracking parameters to shared links (?fbclid=…,
+// Ad networks, social sites and newsletters add tracking parameters to links (?fbclid=…,
 // &utm_source=…); drop them first, as main.js does, so they cannot pick the route.
-const kept = window.location.search.slice(1).split('&').filter(p => p && !/^(fbclid|gclid|utm_[a-z]+)=/.test(p))
+const kept = window.location.search.slice(1).split('&').filter(p => p && !wand.router.isTracking(p))
 const cleanSearch = kept.length ? '?' + kept.join('&') : ''
 if (cleanSearch !== window.location.search) {
   window.history.replaceState(null, '', window.location.pathname + cleanSearch + window.location.hash)

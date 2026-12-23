@@ -16,8 +16,7 @@ i:
 b:
 	npm run build
 
-# rebuild on change and serve through app.js (port 8080). For now it rebuilds in a loop,
-# and stopping it can leave an empty bundle (see TASKS.md); prefer make b and make serve:
+# rebuild on change and serve through app.js (port 8080, or AETERNI_PREVIEW_PORT):
 d:
 	npm run dev
 

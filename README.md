@@ -49,6 +49,7 @@ Run `make i` once to install the packages. These steps were checked with Node 24
 | The capability example on the Services page | `tools/site-demo.mjs` | `npm run build:site` |
 | Where old `/?…` addresses are forwarded | `tools/site-legacy.js` | `npm run build:site` |
 | Short addresses such as `/support` | `404.html` | nothing |
+| Tracking parameters to ignore, such as `utm_source` | `scripts/modules/router.js` and `tools/site-legacy.js`; both hold the same list | `make b` |
 | Colors and layout | `assets/site/site.css` | nothing |
 | Support, PayPal and Bitcoin pages, the manifesto reader, the "Get involved" dialog | `scripts/modules/pages.js` and `ui.js` | `make b` |
 | The AA page | `scripts/modules/aa.js` | `make b` |
@@ -56,8 +57,9 @@ Run `make i` once to install the packages. These steps were checked with Node 24
 | The data function | `netlify/` | `make data-deploy` |
 | Favicon and link-preview image | `assets/brand/ae-mark.svg` and `tools/render-brand.mjs` | `make brand` |
 
-`make b` builds everything: the pages and the three script bundles. `make d` is meant to do
-that on every change, but for now it rebuilds in a loop (see [TASKS.md](TASKS.md)).
+`make b` builds everything: the pages and the three script bundles. `make d` does that
+whenever a `.js`, `.mjs` or `.json` file changes, and serves the site at
+http://localhost:8080. If that port is taken, run `AETERNI_PREVIEW_PORT=8081 make d`.
 
 ## Before you commit
 
@@ -69,9 +71,6 @@ both together.
   `index.html`, `sitemap.xml`, `about/organization.jsonld`,
   `services/demo/capabilities.jsonld`, `services/demo/capabilities.rq`,
   `scripts/bundle.js`, `scripts/light.bundle.js` and `scripts/aa.bundle.js`.
-- **Look for an empty bundle.** A build that is interrupted leaves one, most often
-  `scripts/aa.bundle.js`, which is built last. If that is published, `/?aa` and `/?ufrj` stop
-  working. Run `make b` again.
 - **Keep the two languages in step.** Both are written by hand; nothing is translated
   automatically.
 - **Keep the current pages self-contained.** Their fonts, icons and styles come from this

@@ -104,7 +104,8 @@
 // and About addresses to their static counterparts.
 (function () {
   const params = location.search.slice(1).split('&').filter(Boolean)
-  const isTracking = part => /^(?:fbclid|gclid|utm_[a-z_]+)=/i.test(part)
+  // the same list as in scripts/modules/router.js
+  const isTracking = part => /^(?:utm_[a-z_]+|gad_[a-z]+|(?:fb|g|d|tt|tw)clid|[gw]braid|msclkid|igsh(?:id)?|mc_[ce]id|li_fat_id)=/i.test(part)
   const route = params.filter(part => !part.startsWith('lang=') && !isTracking(part))
   const explicit = new URLSearchParams(location.search).get('lang')
   const root = document.documentElement

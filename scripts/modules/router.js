@@ -22,6 +22,10 @@ e.urlArgument = (arg, rotOrFun) => {
   }
 }
 
+// Parameters that ad networks, social sites and newsletters add to links (utm_source=…,
+// gclid=…). They name no page. tools/site-legacy.js, in the page's head, has the same list.
+e.isTracking = part => /^(?:utm_[a-z_]+|gad_[a-z]+|(?:fb|g|d|tt|tw)clid|[gw]braid|msclkid|igsh(?:id)?|mc_[ce]id|li_fat_id)=/i.test(part)
+
 e.urlAllArguments = () => {
   const urlParams = new URLSearchParams(window.location.search)
   const entries = urlParams.entries()
